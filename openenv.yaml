@@ -1,0 +1,40 @@
+name: expense-audit-env
+version: 1.0.0
+description: >
+  Corporate expense report auditing environment with Indian company policies,
+  GST validation, fraud detection, and procedural report generation. Three
+  deterministic difficulty tasks for agent training and evaluation.
+author: Thallapalli
+entrypoint: server.app:app
+
+tasks:
+  - name: easy
+    description: >
+      Process 2 straightforward expense reports. One valid approval and one
+      clear policy rejection (missing receipt above threshold). Tests basic
+      field parsing and policy look-up.
+    difficulty: easy
+    num_reports: 2
+    report_ids: ["EXP-001", "EXP-003"]
+    max_score: 1.0
+
+  - name: medium
+    description: >
+      Process 5 reports with mixed outcomes including subtle policy violations
+      such as meal limit exceedance and hidden alcohol line items. Tests
+      multi-rule reasoning and numerical threshold evaluation.
+    difficulty: medium
+    num_reports: 5
+    report_ids: ["EXP-001", "EXP-002", "EXP-003", "EXP-005", "EXP-007"]
+    max_score: 1.0
+
+  - name: hard
+    description: >
+      Process all 8 reports including deceptive fraud scenarios: invalid GST
+      numbers, personal trips claimed as business travel, and business-class
+      upgrades. Missing a fraud case incurs a −0.5 score penalty per miss.
+      Tests deep contextual reasoning and strict rule adherence.
+    difficulty: hard
+    num_reports: 8
+    report_ids: ["EXP-001", "EXP-002", "EXP-003", "EXP-004", "EXP-005", "EXP-006", "EXP-007", "EXP-008"]
+    max_score: 1.0
